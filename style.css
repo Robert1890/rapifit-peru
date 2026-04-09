@@ -1,0 +1,73 @@
+:root {
+    --primary: #28a745;
+    --dark: #1e7e34;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.text-rapifit { color: var(--primary); }
+.bg-rapifit { background-color: var(--primary); }
+
+.page { display: none; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-section {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200');
+    background-size: cover;
+    background-position: center;
+}
+
+.btn-rapifit {
+    background: var(--primary);
+    color: white;
+    border-radius: 50px;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-rapifit:hover {
+    background: var(--dark);
+    color: white;
+    transform: scale(1.02);
+}
+
+.card-food {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    background: white;
+    height: 100%;
+}
+
+.card-food:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.card-food img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.badge-kcal {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.card-food img {
+    height: 200px;
+    object-fit: cover;
+    background-color: #eee; /* Fondo gris si la imagen demora en cargar */
+}

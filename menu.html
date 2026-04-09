@@ -1,0 +1,38 @@
+// Renderizar Menu con Event Delegation
+function renderCatalogo(listaAMostrar = platos) {
+    const grid = document.getElementById('catalogo-grid');
+    if (!grid) return;
+
+    grid.innerHTML = listaAMostrar.map(p => `
+        <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch mb-3">
+            <div class="card card-food shadow-sm border-0 rounded-4 overflow-hidden w-100">
+                <img src="${p.img}" class="card-img-top" style="height: 150px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/300'">
+                
+                <div class="card-body p-2 p-md-3 d-flex flex-column text-center">
+                    <h6 class="fw-bold mb-1" style="font-size: 0.85rem; min-height: 2.5em;">${p.name}</h6>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                        <span class="text-success fw-bold">S/ ${p.price.toFixed(2)}</span>
+                        
+                        <button class="btn btn-success rounded-circle btn-add-cart" 
+                                data-id="${p.id}" 
+                                style="width: 32px; height: 32px; padding: 0;">
+                            <i class="fas fa-plus shadow-none"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// 2. ESCUCHADOR DE EVENTOS (Pon esto fuera de la función de renderizado)
+document.addEventListener('click', function(e) {
+    // Verificamos si el clic fue en el botón o en el icono dentro del botón
+    const btn = e.target.closest('.btn-add-cart');
+    
+    if (btn) {
+        const id = parseInt(btn.getAttribute('data-id'));
+        addToCart(id, 'plato');
+    }
+});
